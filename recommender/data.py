@@ -39,4 +39,4 @@ def normalize_title(title):
 
 def load_movielens_ratings():
     path = RAW / "ml-32m" / "ml-32m" / "ratings.csv"
-    return pd.read_csv(path, usecols=["movieId", "rating"], dtype={"movieId": "int32", "rating": "float32"})
+    return pd.read_csv(path, usecols=["movieId", "rating", "userId"], dtype={"movieId": "int32", "rating": "float32", "userId": "int32"})

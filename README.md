@@ -13,6 +13,7 @@ I'm building it to learn how recommender systems work, to understand the foundat
 - [ ] Collaborative filtering: matrix factorization from scratch in NumPy
 - [ ] Compare the models and recommend films
 - [ ] Stretch goal: a small neural network recommender
+- [ ] Stretch goal: semantic matching with text embeddings of MovieLens tags
 
 ## What I've found so far
 
