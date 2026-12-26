@@ -1,4 +1,6 @@
 import pandas as pd
+import re
+import unicodedata
 from pathlib import Path
 
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
@@ -14,3 +16,23 @@ def load_movies():
     movies["year"] = pd.to_numeric(year).astype("Int64")
     movies["title"] = movies["title"].str.replace(YEAR, "", regex=True).str.strip()
     return movies
+
+def normalize_title(title):
+    # lowercase
+    title = title.lower()
+    # remove accents
+    title = unicodedata.normalize("NFKD", title)
+    title = "".join(c for c in title if not unicodedata.combining(c))
+    # remove brackets at the end
+    title = re.sub(r"\s*\(.*\)$", "", title)
+    # move a final ", the" to the front
+    for art in ["the", "a", "an", "la", "le", "les", "el"]:
+        ending = ", " + art
+        if title.endswith(ending):
+            title = art + " " + title[:-len(ending)]
+            break
+    # replace punctuation with spaces
+    title = re.sub(r"[^\w\s]", " ", title)
+    # collapse repeated spaces
+    title = " ".join(title.split())
+    return title
