@@ -11,7 +11,7 @@ def load_letterboxd(name):
     return pd.read_csv(path)
 
 def load_movies():
-    movies = pd.read_csv(f"{RAW}/ml-latest-small/ml-latest-small/movies.csv")
+    movies = pd.read_csv(f"{RAW}/ml-32m/ml-32m/movies.csv")
     year = movies["title"].str.extract(YEAR, expand=False)
     movies["year"] = pd.to_numeric(year).astype("Int64")
     movies["title"] = movies["title"].str.replace(YEAR, "", regex=True).str.strip()
