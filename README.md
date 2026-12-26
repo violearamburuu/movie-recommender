@@ -9,7 +9,7 @@ I'm building it to learn how recommender systems work, to understand the foundat
 - [x] Load the data
 - [x] Match Letterboxd films to MovieLens
 - [x] Baseline: each film's average rating
-- [ ] Content model: ridge regression on genres
+- [x] Content model: ridge regression on genres
 - [ ] Collaborative filtering: matrix factorization from scratch in NumPy
 - [ ] Compare the models and recommend films
 - [ ] Stretch goal: a small neural network recommender
@@ -19,14 +19,20 @@ I'm building it to learn how recommender systems work, to understand the foundat
 - **I rate older films higher.** Films released up to 2018 average 4.07 stars (44 films), and newer ones average 3.19 (54 films). This probably says more about how I choose films than about their age: I pick older films myself, while I often watch newer ones because they just came out or someone else wanted to see them.
 - **This could mislead a model.** It might learn that "newer means worse", when the real reason is that I didn't choose the film.
 - **The dataset's size matters.** Moving from the small MovieLens dataset to the 32M version raised my matched ratings from 37 to 52 of 98. Fixing four more by hand brought it to 56.
+- **Genres alone aren't enough.** A model that only knows genres did worse than the film's average, because it can't tell a good film from a bad one. Starting from the average and learning how I differ from it worked best.
+- **Much of that improvement is simple.** Most of it comes from learning that I rate these films higher than the average user, and genres add a smaller part.
 
 ## Results
 
-Mean absolute error (MAE) is how many stars off the predictions are on average, so lower is better. Measured on my 56 matched ratings.
+Mean absolute error (MAE) is how many stars off the predictions are on average, so lower is better. Measured on my 56 matched ratings, using 5-fold cross-validation for the models that learn from them.
 
 | Model | MAE |
 |---|---|
 | Film average (baseline) | 1.05 |
+| Ridge on genres | 1.10 |
+| Film average + ridge on genres | **0.88** |
+
+The 0.88 is slightly optimistic, because I chose the ridge penalty using the same folds.
 
 ## Setup
 
