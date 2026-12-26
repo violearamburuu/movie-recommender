@@ -36,3 +36,7 @@ def normalize_title(title):
     # collapse repeated spaces
     title = " ".join(title.split())
     return title
+
+def load_movielens_ratings():
+    path = RAW / "ml-32m" / "ml-32m" / "ratings.csv"
+    return pd.read_csv(path, usecols=["movieId", "rating"], dtype={"movieId": "int32", "rating": "float32"})
