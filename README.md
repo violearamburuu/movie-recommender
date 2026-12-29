@@ -100,6 +100,14 @@ What you'll probably need to adapt:
 - **Films that don't match:** the `manual` and `manual_watchlist` lists in notebook 1 are for my films.
 - **Genres:** notebook 2 removes the `IMAX` and `(no genres listed)` columns, which gives an error if none of your films have them.
 
+### Tests
+
+The tests check how film titles are cleaned up before matching. They don't need any of the data:
+
+```powershell
+.venv\Scripts\python -m pytest
+```
+
 ## Data
 
 This project uses MovieLens data from GroupLens, for non-commercial purposes:
