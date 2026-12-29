@@ -13,7 +13,7 @@ I'm building it to learn how recommender systems work, to understand the foundat
 - [x] Collaborative filtering: matrix factorization from scratch in NumPy
 - [x] Compare the models and recommend films
 - [x] Stretch goal: semantic matching with text embeddings of MovieLens tags
-- [ ] Stretch goal: a small neural network recommender
+- [x] Stretch goal: a small neural network recommender in PyTorch
 
 ## What I've found so far
 
@@ -24,6 +24,7 @@ I'm building it to learn how recommender systems work, to understand the foundat
 - **Much of that improvement is simple.** Most of it comes from learning that I rate these films higher than the average user, and genres add a smaller part.
 - **Other people's ratings can replace genres.** Matrix factorization learned 20 traits for each film from 3.1 million ratings, only from who liked what. Those traits predicted my ratings at least as well as genres did.
 - **A more modern technique didn't win.** I turned each film's tags into embeddings with a pre-trained text model, but they added almost nothing. Each film gets 384 numbers, which is too many to learn from with only 56 ratings.
+- **The neural network didn't win either.** With the same data and training, matrix factorization predicted other people's ratings better than a small neural network. Its simple formula already fits the problem, while the network has to discover one.
 - **The recommendations favour famous films.** This is called popularity bias, and it happens partly because every prediction starts from the film's average. I tried leaving out the most rated films, but a popular film can still be a good match for me, so I kept them.
 
 ## Results
@@ -40,9 +41,21 @@ Mean absolute error (MAE) is how many stars off the predictions are on average, 
 
 The last two clearly beat the baseline, but the difference between them is too small to be sure which is better with only 56 ratings. The learned traits won in 4 of the 5 folds. The tag embeddings beat the baseline too, but only because the model learns that I rate these films higher than average. The last three results are slightly optimistic, because I chose the ridge penalty using the same folds.
 
+### Matrix factorization or a neural network?
+
+I also rebuilt matrix factorization in PyTorch and compared it with a small neural network, both trained for 10 epochs. The first column is measured on 100,000 MovieLens ratings that the models never saw, and the second on my own.
+
+| Model | MAE on MovieLens | MAE on my ratings |
+|---|---|---|
+| Matrix factorization in NumPy | 0.602 | **0.85** |
+| Matrix factorization in PyTorch | **0.585** | 0.90 |
+| Neural network | 0.600 | 0.87 |
+
+The two columns can't be compared with each other. They also disagree about which model is best, and I trust the first one more: with only 56 ratings of mine, differences this small can be luck.
+
 ## Recommendations
 
-The top 5 of each list, from the model with learned traits:
+The top 5 of each list, from the NumPy matrix factorization:
 
 | | From my watchlist | New films |
 |---|---|---|
