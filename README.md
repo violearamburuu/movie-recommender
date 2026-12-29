@@ -67,6 +67,8 @@ The top 5 of each list, from the NumPy matrix factorization:
 
 There are longer lists at the end of `notebooks/03_collaborative.ipynb`.
 
+**In conclusion:** I need to watch more movies (and actually rate them).
+
 ## Setup
 
 Instructions are for Windows PowerShell.
