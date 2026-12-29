@@ -1,6 +1,6 @@
 # Movie recommender
 
-A machine learning project that recommends films based on your Letterboxd ratings and the [MovieLens](https://grouplens.org/datasets/movielens/) dataset.
+A machine learning project that recommends films to me, based on my Letterboxd ratings and the [MovieLens](https://grouplens.org/datasets/movielens/) dataset.
 
 I'm building it to learn how recommender systems work, to understand the foundations of machine learning better, and because I want good movie recommendations.
 
@@ -69,24 +69,36 @@ There are longer lists at the end of `notebooks/03_collaborative.ipynb`.
 
 **In conclusion:** I need to watch more movies (and actually rate them).
 
-## Setup
+## How to read this project
 
-Instructions are for Windows PowerShell.
+You don't need to install anything: the notebooks include their results and can be read here on GitHub, in order.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-```
+1. [Explore and match](notebooks/01_explore_and_match.ipynb): my ratings, and finding my films in MovieLens
+2. [Baseline and content model](notebooks/02_baseline_and_content.ipynb): film averages and genres
+3. [Matrix factorization](notebooks/03_collaborative.ipynb): built from scratch in NumPy, and the recommendations
+4. [Tags](notebooks/04_tags.ipynb): text embeddings of film tags
+5. [Neural network](notebooks/05_neural_network.ipynb): PyTorch, compared with matrix factorization
 
-The data isn't included in this repo. To run the project:
+## Running it yourself
 
-1. Export your Letterboxd data (Settings → Data → Export your data) and extract it into `data/raw/`, keeping the `letterboxd-...` folder name.
-2. Download [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/) and extract it into `data/raw/ml-32m/`, so that `movies.csv` ends up in `data/raw/ml-32m/ml-32m/`.
-3. Create an empty `data/processed/` folder.
+This is a learning project built around my own ratings, not a ready-made app. You can run it with your own Letterboxd data, but expect to adapt some cells, and the explanations will still be about my results.
 
-Then run the notebooks in `notebooks/` in order, using the `.venv` kernel.
+1. Install the dependencies (Windows PowerShell):
 
-The models use your own Letterboxd ratings, so your results will differ from mine. The `manual` fixes in the first notebook are for films I rated, so you may need to add your own.
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\python -m pip install -r requirements.txt
+   ```
+
+2. Export your Letterboxd data (Settings → Data → Export your data) and extract it into `data/raw/`, keeping the `letterboxd-...` folder name.
+3. Download [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/) and extract it into `data/raw/ml-32m/`, so that `movies.csv` ends up in `data/raw/ml-32m/ml-32m/`.
+4. Create an empty `data/processed/` folder.
+5. Run the notebooks in order. The first one creates the files that the others need.
+
+What you'll probably need to adapt:
+
+- **Films that don't match:** the `manual` and `manual_watchlist` lists in notebook 1 are for my films.
+- **Genres:** notebook 2 removes the `IMAX` and `(no genres listed)` columns, which gives an error if none of your films have them.
 
 ## Data
 
