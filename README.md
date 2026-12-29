@@ -10,8 +10,8 @@ I'm building it to learn how recommender systems work, to understand the foundat
 - [x] Match Letterboxd films to MovieLens
 - [x] Baseline: each film's average rating
 - [x] Content model: ridge regression on genres
-- [ ] Collaborative filtering: matrix factorization from scratch in NumPy
-- [ ] Compare the models and recommend films
+- [x] Collaborative filtering: matrix factorization from scratch in NumPy
+- [x] Compare the models and recommend films
 - [ ] Stretch goal: a small neural network recommender
 - [ ] Stretch goal: semantic matching with text embeddings of MovieLens tags
 
@@ -22,6 +22,8 @@ I'm building it to learn how recommender systems work, to understand the foundat
 - **The dataset's size matters.** Moving from the small MovieLens dataset to the 32M version raised my matched ratings from 37 to 52 of 98. Fixing four more by hand brought it to 56.
 - **Genres alone aren't enough.** A model that only knows genres did worse than the film's average, because it can't tell a good film from a bad one. Starting from the average and learning how I differ from it worked best.
 - **Much of that improvement is simple.** Most of it comes from learning that I rate these films higher than the average user, and genres add a smaller part.
+- **Other people's ratings can replace genres.** Matrix factorization learned 20 traits for each film from 3.1 million ratings, only from who liked what. Those traits predicted my ratings at least as well as genres did.
+- **The recommendations favour famous films.** This is called popularity bias, and it happens partly because every prediction starts from the film's average. I tried leaving out the most rated films, but a popular film can still be a good match for me, so I kept them.
 
 ## Results
 
@@ -31,9 +33,24 @@ Mean absolute error (MAE) is how many stars off the predictions are on average, 
 |---|---|
 | Film average (baseline) | 1.05 |
 | Ridge on genres | 1.10 |
-| Film average + ridge on genres | **0.88** |
+| Film average + ridge on genres | 0.88 |
+| Film average + ridge on learned traits (matrix factorization) | **0.85** |
 
-The 0.88 is slightly optimistic, because I chose the ridge penalty using the same folds.
+Both of the last two clearly beat the baseline, but the difference between them is too small to be sure which is better with only 56 ratings. The learned traits won in 4 of the 5 folds. Both results are slightly optimistic, because I chose the ridge penalty using the same folds.
+
+## Recommendations
+
+The top 5 of each list, from the model with learned traits:
+
+| | From my watchlist | New films |
+|---|---|---|
+| 1 | Pulp Fiction | Back to the Future |
+| 2 | Twin Peaks | David Attenborough: A Life on Our Planet |
+| 3 | The Hunt | Forrest Gump |
+| 4 | All Watched Over by Machines of Loving Grace | The Lord of the Rings: The Two Towers |
+| 5 | Oldboy | The Lord of the Rings: The Fellowship of the Ring |
+
+There are longer lists at the end of `notebooks/03_collaborative.ipynb`.
 
 ## Setup
 
